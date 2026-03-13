@@ -29,12 +29,26 @@ public class GraphQLInventoryService {
     }
 
     @Mutation
-    public boolean remove(String licensePlateNumber) {
+    public boolean removeNum(String licensePlateNumber) {
         List<Car> cars = inventory.getCars();
         Optional<Car> toBeRemoved = cars.stream()
             .filter(car -> car.licensePlateNumber
                 .equals(licensePlateNumber))
             .findAny();
+        if(toBeRemoved.isPresent()) {
+            return cars.remove(toBeRemoved.get());
+        } else {
+            return false;
+        }
+    }
+
+    @Mutation
+    public boolean removeId(Long id) {
+        List<Car> cars = inventory.getCars();
+        Optional<Car> toBeRemoved = cars.stream()
+                .filter(car -> car.id
+                        .equals(id))
+                .findAny();
         if(toBeRemoved.isPresent()) {
             return cars.remove(toBeRemoved.get());
         } else {
